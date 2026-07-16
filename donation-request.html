@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood - Her care</title>
+    <meta name="description" content="Submit a blood request or medical assistance request for uterine surgery or emergencies.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .request-section {
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+
+        .form-card {
+            max-width: 600px;
+            margin: -30px auto 60px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0,0,0,0.03);
+            text-align: left;
+        }
+
+        @media (max-width: 576px) {
+            .form-card {
+                padding: 25px 20px;
+                margin-top: 20px;
+            }
+        }
+
+        .form-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: #fafafa;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(232, 62, 140, 0.1);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Success screen styling */
+        .success-container {
+            text-align: center;
+            padding: 40px 10px;
+            display: none;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #e6fffa;
+            color: #087f5b;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(8, 127, 91, 0.1);
+        }
+
+        .success-title {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .success-msg {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-ribbon"></i> Her care
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="articles.html">Awareness</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="hospitals.html">Hospitals</a></li>
+                <li><a href="tips.html">Health Tips</a></li>
+                <li><a href="success-stories.html">Success Stories</a></li>
+                <li class="dropdown active">
+                    <a href="#" class="dropdown-toggle">Blood Donation <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="donors.html">Find Donors</a></li>
+                        <li><a href="donor-registration.html">Register as Donor</a></li>
+                        <li><a href="donation-request.html" class="active">Request Blood</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 10px;">
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="request-section">
+        <div class="container">
+            <span class="subtitle" style="color: var(--primary-color); font-weight: 600; text-transform: uppercase;">Submit Request</span>
+            <h1 style="color: var(--text-dark); font-size: 2.5rem; margin-top: 10px; margin-bottom: 10px;">Request Blood / Assistance</h1>
+            <p style="max-width: 600px; margin: 0 auto; color: var(--text-gray);">If you or a family member needs blood for an upcoming surgery or medical procedure, submit a request. Approved requests will be visible to our community.</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section style="background-color: var(--bg-light); padding-bottom: 80px; min-height: 50vh;">
+        <div class="container">
+            <div class="form-card">
+                
+                <!-- Main Request Form -->
+                <form id="form-blood-request">
+                    <h2 class="form-title"><i class="fa-solid fa-hand-holding-heart" style="color: var(--primary-color);"></i> Request Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="req-name">Requester / Patient Full Name</label>
+                        <input type="text" id="req-name" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="req-phone">Mobile / Contact Number</label>
+                        <input type="tel" id="req-phone" placeholder="e.g. +8801xxxxxxxxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="req-desc">Request Description (Urgencies, Blood Group, Location, Hospital)</label>
+                        <textarea id="req-desc" rows="5" placeholder="Provide full details: Blood group required, quantity, name of hospital/clinic, reason/uterine disorder, and urgency date..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="btn-request-submit">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Request
+                    </button>
+                </form>
+
+                <!-- Success Screen -->
+                <div class="success-container" id="success-screen">
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2 class="success-title">Request Submitted</h2>
+                    <p class="success-msg">Your request has been submitted successfully. It will undergo administrative review and approval. Once approved, it will be shared with our network of donors.</p>
+                    <a href="donors.html" class="btn-outline">
+                        <i class="fa-solid fa-users"></i> Back to Donors
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="background: #1a1a2e; padding: 40px 0 30px;">
+            <div class="container text-center">
+                <a href="#" style="font-size: 1.8rem; font-weight: 800; color: white; font-family: var(--font-heading); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <i class="fa-solid fa-ribbon" style="color: var(--primary-color);"></i> Her care
+                </a>
+                <p style="color: #64748b; font-size: 0.9rem;">&copy; 2026 Her care - All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/donation-request.js"></script>
+</body>
+</html>

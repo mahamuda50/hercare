@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors - Her care</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-ribbon"></i> Her care
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="articles.html">Awareness</a></li>
+                <li><a href="doctors.html" class="active">Doctors</a></li>
+                <li><a href="hospitals.html">Hospitals</a></li>
+                <li><a href="tips.html">Health Tips</a></li>
+                <li><a href="success-stories.html">Success Stories</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Blood Donation <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="donors.html">Find Donors</a></li>
+                        <li><a href="donor-registration.html">Register as Donor</a></li>
+                        <li><a href="donation-request.html">Request Blood</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 10px;">
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Emergency Banner -->
+    <div style="background-color: var(--primary-dark); color: white; padding: 15px 0; text-align: center; margin-top: 80px;">
+        <div class="container">
+            <h4 style="color: white; margin: 0; font-size: 1.2rem;">
+                <i class="fa-solid fa-phone-volume"></i> Emergency Hotlines: <strong>999</strong> (National) | Ambulance: <strong>16263</strong>
+            </h4>
+        </div>
+    </div>
+
+    <!-- Doctors Directory Section -->
+    <section class="services" style="padding-top: 50px; min-height: 80vh;">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="subtitle">Directory</span>
+                <h2>Find Gynecologists & Specialists</h2>
+                <p class="max-w-md mx-auto mt-2">Connect with top-rated medical experts in women's health.</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-filter-container" style="margin-bottom: 40px; display: flex; gap: 15px;">
+                <div style="position: relative; flex-grow: 1;">
+                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 15px; top: 18px; color: #a0aec0;"></i>
+                    <input type="text" id="doctor-search" placeholder="Search by doctor name, specialty, or hospital..." 
+                           style="width: 100%; padding: 15px 15px 15px 45px; border-radius: 12px; border: 1px solid #e2e8f0; font-size: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); outline: none; transition: border-color 0.2s;"
+                           onfocus="this.style.borderColor='var(--primary-color)'"
+                           onblur="this.style.borderColor='#e2e8f0'">
+                </div>
+            </div>
+
+            <div class="services-grid" id="doctor-list" style="margin-top: 0;">
+                <!-- Loading indicator -->
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;"></i>
+                    <p style="color: var(--text-gray);">Loading specialists...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supabase Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/doctors.js"></script>
+</body>
+</html>

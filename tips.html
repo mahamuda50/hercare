@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Tips - Her care</title>
+    <meta name="description" content="Essential health tips for uterine wellness, diet, exercise, and lifestyle management.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(232, 62, 140, 0.15);
+        }
+
+        .tip-card .tip-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 18px;
+        }
+
+        .tip-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .tip-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .tip-category {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .daily-checklist {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 60px;
+        }
+
+        .checklist-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .checklist-item {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            color: var(--text-dark);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .checklist-item i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-ribbon"></i> Her care
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="articles.html">Awareness</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="hospitals.html">Hospitals</a></li>
+                <li><a href="tips.html" class="active">Health Tips</a></li>
+                <li><a href="success-stories.html">Success Stories</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Blood Donation <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="donors.html">Find Donors</a></li>
+                        <li><a href="donor-registration.html">Register as Donor</a></li>
+                        <li><a href="donation-request.html">Request Blood</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 10px;">
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section style="background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%); padding: 120px 0 50px; text-align: center;">
+        <div class="container">
+            <span class="subtitle">Wellness Guide</span>
+            <h1 style="color: var(--text-dark); font-size: 2.5rem; margin-bottom: 15px;">Health Tips for Uterine Wellness</h1>
+            <p style="color: var(--text-gray); max-width: 600px; margin: 0 auto;">Simple, actionable tips to support your reproductive health through diet, lifestyle, and daily habits.</p>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section style="padding: 60px 0; background: var(--bg-light);">
+        <div class="container">
+            <div class="tips-grid">
+
+                <!-- Diet Tips -->
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                    <span class="tip-category">Diet</span>
+                    <h3>Eat More Cruciferous Vegetables</h3>
+                    <p>Broccoli, cauliflower, kale, and cabbage help the liver metabolize excess estrogen, which can reduce the risk and severity of fibroids and endometriosis.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fa-solid fa-fish"></i></div>
+                    <span class="tip-category">Diet</span>
+                    <h3>Include Omega-3 Fatty Acids</h3>
+                    <p>Fatty fish like salmon, along with flaxseeds and walnuts, contain powerful anti-inflammatory properties that help reduce pelvic pain and menstrual cramps.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fa-solid fa-ban"></i></div>
+                    <span class="tip-category">Diet</span>
+                    <h3>Limit Processed Foods & Red Meat</h3>
+                    <p>Highly processed foods, refined sugars, and excessive red meat can promote inflammation and hormonal imbalance. Choose whole grains and lean proteins instead.</p>
+                </div>
+
+                <!-- Lifestyle Tips -->
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fa-solid fa-person-running"></i></div>
+                    <span class="tip-category">Lifestyle</span>
+                    <h3>Exercise Regularly</h3>
+                    <p>Moderate exercise like walking, swimming, or yoga improves blood circulation, releases endorphins (natural painkillers), and helps manage period pain effectively.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fa-solid fa-spa"></i></div>
+                    <span class="tip-category">Lifestyle</span>
+                    <h3>Manage Stress Levels</h3>
+                    <p>Chronic stress disrupts hormonal balance and increases pain sensitivity. Practice meditation, deep breathing, or journaling to keep stress under control.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fa-solid fa-bed"></i></div>
+                    <span class="tip-category">Lifestyle</span>
+                    <h3>Prioritize Quality Sleep</h3>
+                    <p>Poor sleep worsens hormonal imbalances. Aim for 7-8 hours of quality sleep each night. Maintain a consistent sleep schedule and avoid screens before bed.</p>
+                </div>
+
+                <!-- Medical Tips -->
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <span class="tip-category">Medical</span>
+                    <h3>Schedule Regular Check-ups</h3>
+                    <p>Annual gynecological exams help detect conditions like fibroids, cysts, and endometriosis early — when treatment is most effective and least invasive.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fa-solid fa-notes-medical"></i></div>
+                    <span class="tip-category">Medical</span>
+                    <h3>Track Your Menstrual Cycle</h3>
+                    <p>Keeping a record of your cycle length, flow intensity, and pain levels helps you and your doctor spot irregularities early and make informed treatment decisions.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <span class="tip-category">Hydration</span>
+                    <h3>Stay Well Hydrated</h3>
+                    <p>Drinking 8-10 glasses of water daily reduces bloating, supports detoxification, and helps manage the discomfort associated with menstrual cramps and pelvic pressure.</p>
+                </div>
+
+            </div>
+
+            <!-- Daily Checklist -->
+            <div class="daily-checklist">
+                <div class="section-header text-center">
+                    <span class="subtitle">Daily Routine</span>
+                    <h2>Your Daily Uterine Wellness Checklist</h2>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item"><i class="fa-solid fa-circle-check"></i> Drink 8 glasses of water</div>
+                    <div class="checklist-item"><i class="fa-solid fa-circle-check"></i> Eat 2 servings of vegetables</div>
+                    <div class="checklist-item"><i class="fa-solid fa-circle-check"></i> 30 minutes of light exercise</div>
+                    <div class="checklist-item"><i class="fa-solid fa-circle-check"></i> Take your vitamins (Iron, D, B12)</div>
+                    <div class="checklist-item"><i class="fa-solid fa-circle-check"></i> Practice 10 min of mindfulness</div>
+                    <div class="checklist-item"><i class="fa-solid fa-circle-check"></i> Track today's symptoms</div>
+                    <div class="checklist-item"><i class="fa-solid fa-circle-check"></i> Avoid caffeine after 3 PM</div>
+                    <div class="checklist-item"><i class="fa-solid fa-circle-check"></i> Sleep by 11 PM</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #1a1a2e; padding: 30px 0;">
+        <div class="container text-center">
+            <p style="color: #64748b; font-size: 0.9rem;">&copy; 2026 Her care - All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

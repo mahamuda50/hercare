@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Her care</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Supabase Logic (Loaded synchronously in head for auth protection) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand" style="font-size: 1.5rem;">
+            <i class="fa-solid fa-ribbon"></i> Her care
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active"><a href="#"><i class="fa-solid fa-desktop"></i> Dashboard</a></li>
+            <li><a href="#"><i class="fa-solid fa-book-medical"></i> Articles & Tips</a></li>
+            <li><a href="#"><i class="fa-solid fa-user-doctor"></i> Doctors</a></li>
+            <li><a href="#"><i class="fa-solid fa-hospital"></i> Hospitals</a></li>
+            <li><a href="#" onclick="showView('users')"><i class="fa-solid fa-users"></i> Users</a></li>
+            <li><a href="#"><i class="fa-solid fa-quote-left"></i> Success Stories</a></li>
+            <li><a href="#"><i class="fa-solid fa-heartpulse"></i> Manage Donors</a></li>
+            <li><a href="#"><i class="fa-solid fa-hand-holding-heart"></i> Blood Requests</a></li>
+            <li><a href="#" onclick="showView('settings')"><i class="fa-solid fa-user-doctor"></i> Doctor Accounts</a></li>
+            <li><a href="#" onclick="showView('video')"><i class="fa-solid fa-video"></i> Motivational Video</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to Site</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+                Her care Admin Panel
+            </div>
+            <div class="topbar-right">
+                <button class="top-btn admin-badge"><i class="fa-solid fa-user-shield"></i> Admin</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content-wrapper" id="main-content-area">
+            <div class="page-header">
+                <div class="page-title" id="page-title">
+                    <i class="fa-solid fa-chart-pie"></i> Overview
+                </div>
+                <div class="stats-summary">
+                    <div class="stat-min">Articles <span id="stat-articles">...</span></div>
+                    <div class="stat-min">Doctors <span id="stat-doctors">...</span></div>
+                    <div class="stat-min">Hospitals <span id="stat-hospitals">...</span></div>
+                    <div class="stat-min">Stories <span id="stat-stories">...</span></div>
+                    <div class="stat-min">Donors <span id="stat-donors">...</span></div>
+                    <div class="stat-min">Requests <span id="stat-requests">...</span></div>
+                </div>
+            </div>
+
+            <!-- View: Dashboard -->
+            <div id="view-dashboard" class="admin-view">
+                <div class="action-grid">
+                    <a href="#" class="action-card" onclick="showView('doctors')"><i class="fa-solid fa-user-doctor"></i><p>Manage Doctors</p></a>
+                    <a href="#" class="action-card" onclick="showView('hospitals')"><i class="fa-solid fa-hospital-user"></i><p>Manage Hospitals</p></a>
+                    <a href="#" class="action-card" onclick="showView('articles')"><i class="fa-solid fa-pen-to-square"></i><p>Manage Articles</p></a>
+                    <a href="#" class="action-card" onclick="showView('stories')"><i class="fa-solid fa-star"></i><p>Manage Stories</p></a>
+                    <a href="#" class="action-card" onclick="showView('donors')"><i class="fa-solid fa-heartpulse"></i><p>Manage Donors</p></a>
+                    <a href="#" class="action-card" onclick="showView('requests')"><i class="fa-solid fa-hand-holding-heart"></i><p>Manage Requests</p></a>
+                </div>
+            </div>
+
+            <!-- View: Doctors -->
+            <div id="view-doctors" class="admin-view" style="display: none;">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-user-doctor"></i> Add New Doctor</div>
+                    </div>
+                    <div class="panel-body">
+                        <form id="form-doctor" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <input type="text" id="doc-name" placeholder="Name (e.g. Dr. Jane)" required style="padding: 8px; flex: 1;">
+                            <input type="text" id="doc-spec" placeholder="Specialty" required style="padding: 8px; flex: 1;">
+                            <input type="text" id="doc-hosp" placeholder="Hospital" required style="padding: 8px; flex: 1;">
+                            <input type="url" id="doc-img" placeholder="Image URL (e.g. https://...)" style="padding: 8px; flex: 1;">
+                            <button type="submit" id="btn-submit-doctor" class="btn btn-primary" style="padding: 8px 15px;">Add</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="panel" style="margin-top: 20px;">
+                    <div class="panel-header">Doctor Directory</div>
+                    <div class="panel-body">
+                        <table class="calendar-grid" style="width: 100%; text-align: left;">
+                            <thead><tr><th>Name</th><th>Specialty</th><th>Hospital</th><th>Login Username</th><th>Password</th><th>Action</th></tr></thead>
+                            <tbody id="table-doctors"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Hospitals -->
+            <div id="view-hospitals" class="admin-view" style="display: none;">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-hospital-user"></i> Add New Hospital</div>
+                    </div>
+                    <div class="panel-body">
+                        <form id="form-hospital" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <input type="text" id="hosp-name" placeholder="Hospital Name" required style="padding: 8px; flex: 1;">
+                            <input type="text" id="hosp-loc" placeholder="Location" required style="padding: 8px; flex: 1;">
+                            <input type="text" id="hosp-det" placeholder="Details" style="padding: 8px; flex: 1;">
+                            <input type="url" id="hosp-img" placeholder="Image URL (e.g. https://...)" style="padding: 8px; flex: 1;">
+                            <input type="text" id="hosp-hotline" placeholder="Hotline (e.g. 16263)" style="padding: 8px; flex: 1;">
+                            <button type="submit" id="btn-submit-hospital" class="btn btn-primary" style="padding: 8px 15px;">Add</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="panel" style="margin-top: 20px;">
+                    <div class="panel-header">Hospital Directory</div>
+                    <div class="panel-body">
+                        <table class="calendar-grid" style="width: 100%; text-align: left;">
+                            <thead><tr><th>Name</th><th>Location</th><th>Details</th><th>Hotline</th><th>Action</th></tr></thead>
+                            <tbody id="table-hospitals"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View: Articles -->
+            <div id="view-articles" class="admin-view" style="display: none;">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-pen-to-square"></i> Add Article</div>
+                    </div>
+                    <div class="panel-body">
+                        <form id="form-article" style="display: flex; flex-direction: column; gap: 10px;">
+                            <input type="text" id="art-title" placeholder="Title" required style="padding: 8px;">
+                            <input type="text" id="art-cat" placeholder="Category" required style="padding: 8px;">
+                            <textarea id="art-content" placeholder="Content..." required style="padding: 8px; height: 100px;"></textarea>
+                            <button type="submit" id="btn-submit-article" class="btn btn-primary" style="padding: 8px 15px; width: fit-content;">Publish</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="panel" style="margin-top: 20px;">
+                    <div class="panel-header">Published Articles</div>
+                    <div class="panel-body">
+                        <ul class="notice-list" id="list-articles"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Stories -->
+            <div id="view-stories" class="admin-view" style="display: none;">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-star"></i> Add Success Story</div>
+                    </div>
+                    <div class="panel-body">
+                        <form id="form-story" style="display: flex; flex-direction: column; gap: 10px;">
+                            <input type="text" id="story-author" placeholder="Author Name" required style="padding: 8px;">
+                            <input type="text" id="story-cond" placeholder="Condition (e.g. Fibroid Survivor)" required style="padding: 8px;">
+                            <textarea id="story-content" placeholder="Story content..." required style="padding: 8px; height: 100px;"></textarea>
+                            <select id="story-status" style="padding: 8px;">
+                                <option value="approved">Approved</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                            <button type="submit" id="btn-submit-story" class="btn btn-primary" style="padding: 8px 15px; width: fit-content;">Submit</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="panel" style="margin-top: 20px;">
+                    <div class="panel-header">Success Stories</div>
+                    <div class="panel-body">
+                        <table class="calendar-grid" style="width: 100%; text-align: left;">
+                            <thead><tr><th>Author</th><th>Condition</th><th>Status</th><th>Action</th></tr></thead>
+                            <tbody id="table-stories"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- View: Users -->
+            <div id="view-users" class="admin-view" style="display: none;">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-users"></i> Manage Doctor Accounts</div>
+                    </div>
+                    <div class="panel-body">
+                        <div style="background-color: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> <strong>Warning:</strong> Revoking access will downgrade the doctor to a standard user and remove their profile from the public directory. They will permanently lose access to the Doctor Portal.
+                        </div>
+                        <table class="calendar-grid" style="width: 100%; text-align: left;">
+                            <thead><tr><th>Name</th><th>Specialty</th><th>Hospital</th><th>Status</th><th>Action</th></tr></thead>
+                            <tbody id="table-users"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- View: Settings -->
+            <div id="view-settings" class="admin-view" style="display: none;">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-user-plus"></i> Create Doctor Account</div>
+                    </div>
+                    <div class="panel-body">
+                        <div style="background-color: #fff3cd; color: #856404; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                            <i class="fa-solid fa-circle-exclamation"></i> <strong>Note:</strong> Creating an account will securely log you out as the Admin and log the new Doctor in. You will need to log back in as Admin afterwards.
+                        </div>
+                        <form id="form-create-doctor" style="display: flex; flex-direction: column; gap: 10px; max-width: 400px;">
+                            <input type="text" id="new-doc-name" placeholder="Doctor's Full Name" required style="padding: 8px;">
+                            <input type="email" id="new-doc-email" placeholder="Doctor's Email Address" required style="padding: 8px;">
+                            <input type="password" id="new-doc-pass" placeholder="Secure Password" required style="padding: 8px;">
+                            <button type="submit" class="btn btn-primary" style="padding: 8px 15px; width: fit-content;">Create Doctor Account</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- View: Motivational Video -->
+            <div id="view-video" class="admin-view" style="display: none;">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-video"></i> Configure Motivational Video</div>
+                    </div>
+                    <div class="panel-body">
+                        <form id="form-video-settings" style="display: flex; flex-direction: column; gap: 15px; max-width: 600px;">
+                            <div style="display: flex; flex-direction: column; gap: 5px;">
+                                <label for="video-url" style="font-weight: 600; color: var(--text-dark); margin-bottom: 5px; display: block;">YouTube Video URL</label>
+                                <input type="url" id="video-url" placeholder="e.g. https://www.youtube.com/watch?v=kYJv-Yn4eYc" required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem;">
+                                <small style="color: #718096; margin-top: 3px; display: block;">Paste any standard YouTube URL (e.g., watch links or sharing links). The system automatically extracts the ID.</small>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 5px;">
+                                <label for="video-title" style="font-weight: 600; color: var(--text-dark); margin-bottom: 5px; display: block;">Video Title</label>
+                                <input type="text" id="video-title" placeholder="e.g. Hope and Healing Journey" required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem;">
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 5px;">
+                                <label for="video-desc" style="font-weight: 600; color: var(--text-dark); margin-bottom: 5px; display: block;">Description</label>
+                                <textarea id="video-desc" rows="4" placeholder="Briefly describe the video or add a motivational message..." required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; font-family: inherit; resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" id="btn-save-video" class="btn btn-primary" style="padding: 10px 20px; width: fit-content; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Settings
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Donors -->
+            <div id="view-donors" class="admin-view" style="display: none;">
+                <!-- Pending Approvals Panel -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-clock"></i> Pending Donor Registrations</div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="calendar-grid" style="width: 100%; text-align: left;">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Blood Group</th>
+                                    <th>Contact</th>
+                                    <th>Location</th>
+                                    <th>Age/Gender</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-pending-donors"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Approved Donors Panel -->
+                <div class="panel" style="margin-top: 25px;">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-users"></i> Approved Donors Directory</div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="calendar-grid" style="width: 100%; text-align: left;">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Blood Group</th>
+                                    <th>Contact</th>
+                                    <th>Location</th>
+                                    <th>Availability</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-approved-donors"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Blood Requests -->
+            <div id="view-requests" class="admin-view" style="display: none;">
+                <!-- Pending Requests Panel -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><i class="fa-solid fa-hourglass-half"></i> Pending Blood Requests</div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="calendar-grid" style="width: 100%; text-align: left;">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Description Preview</th>
+                                    <th>Submitted At</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-pending-requests"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Approved Requests Panel -->
+                <div class="panel" style="margin-top: 25px;">
+                    <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div><i class="fa-solid fa-check-double"></i> Approved Blood Requests</div>
+                        <button type="button" class="btn btn-primary" onclick="exportRequestsToCSV()" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                    </div>
+                    <div class="panel-body">
+                        <table class="calendar-grid" style="width: 100%; text-align: left;">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Description Preview</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-approved-requests"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal for Edit Donor -->
+            <div id="modal-edit-donor" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+                <div style="background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; box-shadow: var(--shadow-md); position: relative;">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-dark); display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-user-pen"></i> Edit Donor Profile</h3>
+                    <form id="form-edit-donor" style="display: flex; flex-direction: column; gap: 15px;">
+                        <input type="hidden" id="edit-donor-id">
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <label style="font-weight: 600; font-size: 0.85rem;">Full Name</label>
+                            <input type="text" id="edit-donor-name" required style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="display: flex; gap: 15px;">
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+                                <label style="font-weight: 600; font-size: 0.85rem;">Age</label>
+                                <input type="number" id="edit-donor-age" min="18" max="65" required style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                            </div>
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+                                <label style="font-weight: 600; font-size: 0.85rem;">Gender</label>
+                                <select id="edit-donor-gender" required style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; background: white;">
+                                    <option value="Female">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 15px;">
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+                                <label style="font-weight: 600; font-size: 0.85rem;">Blood Group</label>
+                                <select id="edit-donor-blood-group" required style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; background: white;">
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+                                <label style="font-weight: 600; font-size: 0.85rem;">Phone Number</label>
+                                <input type="tel" id="edit-donor-phone" required style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <label style="font-weight: 600; font-size: 0.85rem;">Address / Location</label>
+                            <input type="text" id="edit-donor-address" required style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <label style="font-weight: 600; font-size: 0.85rem;">Last Donation Date</label>
+                            <input type="date" id="edit-donor-last-date" style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
+                            <button type="button" class="btn" style="background-color: #f1f3f5; color: #495057; padding: 10px 20px; border-radius: 8px; cursor: pointer;" onclick="closeEditDonorModal()">Cancel</button>
+                            <button type="submit" class="btn btn-primary" style="padding: 10px 20px; border-radius: 8px; cursor: pointer;">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Modal for Request Details -->
+            <div id="modal-view-request" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+                <div style="background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 550px; box-shadow: var(--shadow-md); position: relative;">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-dark); display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-file-medical"></i> Donation Request Details</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <strong>Patient/Requester:</strong>
+                            <p id="view-req-name" style="margin-top: 5px; color: #495057; font-size: 1.05rem;"></p>
+                        </div>
+                        <div>
+                            <strong>Mobile Number:</strong>
+                            <p id="view-req-phone" style="margin-top: 5px; color: #495057; font-size: 1.05rem;"></p>
+                        </div>
+                        <div>
+                            <strong>Description / Situation:</strong>
+                            <p id="view-req-desc" style="margin-top: 5px; color: #495057; font-size: 0.95rem; line-height: 1.6; white-space: pre-line; background-color: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #e9ecef;"></p>
+                        </div>
+                        <div>
+                            <strong>Submitted At:</strong>
+                            <p id="view-req-date" style="margin-top: 5px; color: #868e96; font-size: 0.85rem;"></p>
+                        </div>
+                        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
+                            <button type="button" class="btn" style="background-color: #e83e8c; color: white; padding: 10px 20px; border-radius: 8px; cursor: pointer;" onclick="closeViewRequestModal()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>

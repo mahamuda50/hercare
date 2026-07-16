@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Donors - Her care</title>
+    <meta name="description" content="Search and find blood donors in your area to assist with urgent medical situations and uterine surgeries.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .donor-search-section {
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            padding: 120px 0 50px;
+            text-align: center;
+        }
+
+        .search-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            max-width: 900px;
+            margin: -30px auto 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 0.5fr;
+            gap: 15px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .search-card {
+                grid-template-columns: 1fr;
+                margin-top: 20px;
+                padding: 20px;
+            }
+        }
+
+        .search-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .search-field label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-field input, .search-field select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,0,0,0.1);
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+            background-color: #fafafa;
+            transition: var(--transition);
+        }
+
+        .search-field input:focus, .search-field select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(232, 62, 140, 0.1);
+        }
+
+        .search-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .search-btn {
+                margin-top: 10px;
+            }
+        }
+
+        .search-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .donors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .donor-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: var(--primary-color);
+            opacity: 0.8;
+        }
+
+        .donor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .donor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .donor-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .blood-badge {
+            background-color: #fff0f6;
+            color: #d63384;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: 1px solid #ffdeeb;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 50px;
+        }
+
+        .donor-details {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .donor-details li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .donor-details li i {
+            color: var(--primary-color);
+            width: 18px;
+            font-size: 1rem;
+        }
+
+        .donor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 15px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .status-available {
+            background-color: #e6fffa;
+            color: #0b69a3;
+            background-color: #e3f2fd; /* Light Blue/Cyan */
+            color: #0d47a1;
+        }
+
+        .status-available.available {
+            background-color: #e6fffa;
+            color: #087f5b;
+        }
+
+        .status-unavailable {
+            background-color: #fff5f5;
+            color: #c92a2a;
+        }
+
+        .call-btn {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .call-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .call-btn.disabled {
+            background-color: #f1f3f5;
+            color: #adb5bd;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .section-desc {
+            max-width: 600px;
+            margin: 0 auto 15px;
+            color: var(--text-gray);
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            color: var(--text-gray);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-ribbon"></i> Her care
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="articles.html">Awareness</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="hospitals.html">Hospitals</a></li>
+                <li><a href="tips.html">Health Tips</a></li>
+                <li><a href="success-stories.html">Success Stories</a></li>
+                <li class="dropdown active">
+                    <a href="#" class="dropdown-toggle">Blood Donation <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="donors.html" class="active">Find Donors</a></li>
+                        <li><a href="donor-registration.html">Register as Donor</a></li>
+                        <li><a href="donation-request.html">Request Blood</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 10px;">
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="donor-search-section">
+        <div class="container">
+            <span class="subtitle" style="color: var(--primary-color); font-weight: 600; text-transform: uppercase;">Blood Registry</span>
+            <h1 style="color: var(--text-dark); font-size: 2.5rem; margin-top: 10px; margin-bottom: 10px;">Find Blood Donors</h1>
+            <p class="section-desc">Search and connect with volunteer donors in our community. If you need blood urgently for a uterine surgery or emergency transfusion, contact a donor below.</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section style="background-color: var(--bg-light); padding-bottom: 80px; min-height: 60vh;">
+        <div class="container">
+            <div class="search-card">
+                <div class="search-field">
+                    <label for="search-location">Location / Name</label>
+                    <input type="text" id="search-location" placeholder="e.g. Dhaka, Mirpur, or Name...">
+                </div>
+                <div class="search-field">
+                    <label for="search-blood-group">Blood Group</label>
+                    <select id="search-blood-group">
+                        <option value="All">All Groups</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <button type="button" id="btn-search" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+            </div>
+
+            <!-- Grid of Donors -->
+            <div class="donors-grid" id="donors-grid-container">
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-gray);">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;"></i>
+                    <p>Loading registered donors...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="background: #1a1a2e; padding: 40px 0 30px;">
+            <div class="container text-center">
+                <a href="#" style="font-size: 1.8rem; font-weight: 800; color: white; font-family: var(--font-heading); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <i class="fa-solid fa-ribbon" style="color: var(--primary-color);"></i> Her care
+                </a>
+                <p style="color: #64748b; font-size: 0.9rem;">&copy; 2026 Her care - All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/donors.js"></script>
+</body>
+</html>

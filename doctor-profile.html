@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Profile - Her care</title>
+    <meta name="description" content="View specialist profile, biography, and schedule a consultation.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .profile-section {
+            padding: 120px 0 60px;
+            flex-grow: 1;
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        .profile-main-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 600px) {
+            .profile-main-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 30px 20px;
+            }
+        }
+
+        .doctor-avatar-wrap {
+            width: 150px;
+            height: 150px;
+            border-radius: 20px;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(232, 62, 140, 0.1);
+        }
+
+        .doctor-avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .doc-profile-info h1 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .doc-specialty-tag {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .meta-details {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0;
+        }
+
+        .meta-details li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .meta-details li i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            width: 20px;
+        }
+
+        .profile-detail-box {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            margin-top: 30px;
+        }
+
+        .profile-detail-box h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .profile-detail-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .profile-detail-box p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            white-space: pre-line;
+        }
+
+        .sidebar-booking-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .availability-card {
+            background: #fffaf0;
+            border: 1px solid #feebc8;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .availability-card h4 {
+            color: #c05621;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .availability-card p {
+            color: #7b341e;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .recommend-section {
+            margin-top: 60px;
+        }
+
+        .recommend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        #error-container {
+            text-align: center;
+            padding: 100px 0;
+            display: none;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-ribbon"></i> Her care
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="articles.html">Awareness</a></li>
+                <li><a href="doctors.html" class="active">Doctors</a></li>
+                <li><a href="hospitals.html">Hospitals</a></li>
+                <li><a href="tips.html">Health Tips</a></li>
+                <li><a href="success-stories.html">Success Stories</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Blood Donation <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="donors.html">Find Donors</a></li>
+                        <li><a href="donor-registration.html">Register as Donor</a></li>
+                        <li><a href="donation-request.html">Request Blood</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 10px;">
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <section class="profile-section">
+        <div class="container">
+            
+            <!-- Error Container -->
+            <div id="error-container">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
+                <h2>Doctor Profile Not Found</h2>
+                <p style="color: var(--text-gray); margin-bottom: 25px;">The specialist profile you are trying to view does not exist or has been removed.</p>
+                <a href="doctors.html" class="btn btn-primary">Back to Doctors</a>
+            </div>
+
+            <!-- Profile Info Area -->
+            <div id="profile-content">
+                <div class="profile-container">
+                    
+                    <!-- Left Side Details -->
+                    <div>
+                        <!-- Main Card -->
+                        <div class="profile-main-card">
+                            <div class="doctor-avatar-wrap" id="doc-avatar">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+                            <div class="doc-profile-info">
+                                <span class="doc-specialty-tag" id="doc-specialty">Gynecologist</span>
+                                <h1 id="doc-name">Loading Doctor...</h1>
+                                
+                                <ul class="meta-details">
+                                    <li><i class="fa-solid fa-hospital"></i> <span id="doc-hospital">...</span></li>
+                                    <li><i class="fa-solid fa-phone"></i> <span id="doc-contact">...</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Biography & Experience -->
+                        <div class="profile-detail-box">
+                            <h3>About the Specialist</h3>
+                            <p id="doc-bio">Biography information is currently loading...</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Side booking panel -->
+                    <div>
+                        <div class="sidebar-booking-card">
+                            <h3 style="font-family: var(--font-heading); margin-bottom: 15px; color: var(--text-dark);">Schedule & Availability</h3>
+                            <p style="color: var(--text-gray); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                                Refer below to see the times this specialist is available for consultations.
+                            </p>
+                            
+                            <div class="availability-card">
+                                <h4><i class="fa-solid fa-clock"></i> Doctor Schedule</h4>
+                                <div id="doc-availability" style="font-size: 0.95rem; color: #7b341e; font-weight: 500;">Mon-Fri: 9:00 AM - 5:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendation Section -->
+                <div class="recommend-section">
+                    <h2 style="font-family: var(--font-heading); color: var(--text-dark);">Consult Other Specialists</h2>
+                    <p style="color: var(--text-gray);">Find other highly qualified gynecologists and obstetricians on our platform.</p>
+                    
+                    <div class="recommend-grid" id="recommendations-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--primary-dark); color: white; padding: 20px 0; text-align: center;">
+        <div class="container">
+            <p>&copy; 2026 Her care. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/doctor-profile.js"></script>
+</body>
+</html>

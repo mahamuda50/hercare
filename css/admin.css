@@ -1,0 +1,453 @@
+/* Admin Dashboard Styles */
+:root {
+    --admin-primary: #e83e8c; /* Pink */
+    --admin-dark: #4a148c; /* Deep Purple */
+    --admin-bg: #fff0f6; /* Light Pink background */
+    --admin-border: #fce4ec;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--admin-bg);
+    color: #333;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--admin-primary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-brand img {
+    width: 40px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 10px 0;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    gap: 15px;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.sidebar-menu li a:hover, .sidebar-menu li.active > a {
+    background-color: rgba(0,0,0,0.2);
+    color: white;
+    border-left: 4px solid white;
+}
+
+.sidebar-menu li a i {
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.submenu {
+    list-style: none;
+    background-color: rgba(0,0,0,0.1);
+}
+
+.submenu li a {
+    padding: 12px 20px 12px 50px;
+    font-size: 0.85rem;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Topbar */
+.topbar {
+    background-color: var(--admin-dark);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar-left {
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+}
+
+.topbar-right {
+    display: flex;
+    gap: 15px;
+}
+
+.top-btn {
+    background-color: white;
+    color: #333;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.top-btn.admin-badge {
+    color: var(--admin-primary);
+    font-weight: 600;
+}
+
+/* Dashboard Content */
+.content-wrapper {
+    padding: 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--admin-primary);
+}
+
+.page-title {
+    color: var(--admin-dark);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stats-summary {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-min {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+    border-right: 1px solid #ddd;
+    padding-right: 20px;
+}
+.stat-min:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+.stat-min span {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    margin-top: 5px;
+}
+.stat-min.red span { color: #d9534f; }
+.stat-min.green span { color: #5cb85c; }
+.stat-min.blue span { color: #5bc0de; }
+
+/* Grid Actions */
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.action-card {
+    background: white;
+    border: 1px solid var(--admin-border);
+    border-radius: 4px;
+    padding: 20px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #555;
+    text-decoration: none;
+}
+
+.action-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    border-color: #ccc;
+}
+
+.action-card i {
+    font-size: 2.5rem;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.action-card p {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Lower Section */
+.lower-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--admin-border);
+    border-radius: 4px;
+}
+
+.panel-header {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-bottom: 1px solid var(--admin-border);
+    font-weight: 600;
+    font-family: var(--font-heading);
+    color: #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-body {
+    padding: 15px;
+}
+
+/* Noticeboard */
+.notice-list {
+    list-style: none;
+}
+
+.notice-item {
+    display: flex;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.notice-icon {
+    background-color: #5bc0de;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.notice-content {
+    flex: 1;
+}
+
+.notice-content h4 {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.notice-content p {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.notice-date {
+    text-align: right;
+    font-size: 0.85rem;
+    color: #999;
+}
+.notice-date span {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #666;
+}
+
+/* Calendar Placeholder (Simple Grid for visual) */
+.calendar-grid {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calendar-grid th {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #eee;
+    color: #666;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.calendar-grid td {
+    padding: 10px;
+    height: 80px;
+    border: 1px solid #eee;
+    vertical-align: top;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.calendar-event {
+    background-color: #5bc0de;
+    color: white;
+    font-size: 0.75rem;
+    padding: 3px 5px;
+    border-radius: 2px;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Sidebar Toggle Button (Hidden by default) */
+.sidebar-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+/* Responsive Admin Styles */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+        overflow: auto;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        z-index: 2000;
+        transition: transform 0.3s ease;
+        box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(260px);
+    }
+
+    .main-content {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 1500;
+    }
+
+    .sidebar-toggle {
+        display: block;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .stats-summary {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .stat-min {
+        flex: 1;
+        min-width: 80px;
+        padding-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    .action-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+
+    .lower-section {
+        grid-template-columns: 1fr;
+    }
+
+    /* Table Responsiveness */
+    .panel-body {
+        overflow-x: auto;
+    }
+
+    .calendar-grid {
+        min-width: 600px; /* Force scroll on small screens */
+    }
+
+    /* Form responsiveness in panels */
+    #view-doctors form, #view-hospitals form {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    #view-doctors form input, #view-hospitals form input, #view-doctors form button, #view-hospitals form button {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar-left {
+        font-size: 1rem;
+    }
+    
+    .topbar-right {
+        gap: 5px;
+    }
+
+    .top-btn span {
+        display: none; /* Hide text in buttons on very small screens if they have icons */
+    }
+
+    .page-title {
+        font-size: 1.2rem;
+    }
+}

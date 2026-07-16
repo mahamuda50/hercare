@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Portal - Her care</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Supabase Logic (Loaded synchronously in head for auth protection) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/doctor.js" defer></script>
+
+    <style>
+        .topbar {
+            background-color: var(--admin-primary);
+        }
+        .sidebar {
+            background-color: var(--admin-dark);
+        }
+        .page-header {
+            border-bottom: 2px solid var(--admin-dark);
+        }
+        .stats-summary .stat-min span {
+            color: var(--admin-dark);
+        }
+        .badge-status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-pending { background: #feebc8; color: #c05621; }
+        .badge-approved { background: #e6fffa; color: #319795; }
+        .badge-completed { background: #ebf8ff; color: #2b6cb0; }
+        .badge-cancelled { background: #fed7d7; color: #9b2c2c; }
+        
+        .tab-btn {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            border-radius: 6px 6px 0 0;
+            margin-right: 5px;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--admin-primary);
+            color: white;
+            border-color: var(--admin-primary);
+        }
+        .tab-content {
+            border: 1px solid #e2e8f0;
+            background: white;
+            padding: 20px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .tabs-header {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        /* Premium Form Styles */
+        .custom-input-group label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #334155;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        .textarea-wrapper {
+            align-items: flex-start;
+        }
+        .premium-input {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #1e293b;
+            background-color: #f8fafc;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        .premium-input:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(232, 62, 140, 0.15);
+        }
+        .premium-input:focus + i, .input-wrapper:focus-within i {
+            color: var(--admin-primary);
+        }
+        textarea.premium-input {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .premium-btn {
+            background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-dark) 100%);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(232, 62, 140, 0.3);
+        }
+        .premium-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(232, 62, 140, 0.4);
+        }
+        .premium-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Schedule Builder Styles */
+        .schedule-builder {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px 20px;
+        }
+        .schedule-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .schedule-row:last-child {
+            border-bottom: none;
+        }
+        .schedule-day-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 140px;
+        }
+        .schedule-day-name {
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+        .schedule-times {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+        .time-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .time-input-group span {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        .schedule-time-input {
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            font-size: 0.9rem;
+            background: white;
+            transition: border-color 0.2s;
+        }
+        .schedule-time-input:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+        }
+        .schedule-time-input:disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+        .closed-text {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            font-style: italic;
+            display: none;
+        }
+        
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: .3s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--admin-primary);
+        }
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fa-solid fa-ribbon"></i> Her care
+        </div>
+        <div style="padding: 15px 20px; font-size: 0.8rem; color: rgba(255,255,255,0.6); border-bottom: 1px solid rgba(255,255,255,0.05); font-weight: 600; text-transform: uppercase;">
+            Doctor Portal
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active" id="menu-settings"><a href="#" onclick="showView('settings'); return false;"><i class="fa-solid fa-user-gear"></i> Profile Settings</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to Site</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+                <span id="header-doctor-name">Doctor Portal</span>
+            </div>
+            <div class="topbar-right" id="topbar-actions">
+                <button class="top-btn admin-badge" style="background-color: var(--admin-bg); color: var(--admin-dark);"><i class="fa-solid fa-user-md"></i> Doctor</button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard View -->
+        <div class="content-wrapper" id="main-content-area">
+            
+            <!-- VIEW: Profile Settings -->
+            <div id="view-settings" class="admin-view">
+                <div class="page-header" style="border-bottom: none; margin-bottom: 30px;">
+                    <div>
+                        <div class="page-title" style="font-size: 2rem;">
+                            <i class="fa-solid fa-user-gear" style="color: var(--admin-primary);"></i> Profile & Availability Settings
+                        </div>
+                        <p style="color: #64748b; margin-top: 8px; font-size: 1rem;">Manage your public details, contact information, and working hours.</p>
+                    </div>
+                </div>
+
+                <div class="settings-card" style="max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01); border: 1px solid rgba(226, 232, 240, 0.8);">
+                    
+                    <form id="form-doctor-profile" style="display: flex; flex-direction: column; gap: 30px;">
+                        
+                        <!-- Section: Personal Info -->
+                        <div class="settings-section">
+                            <h3 style="font-family: 'Outfit', sans-serif; color: var(--admin-dark); font-size: 1.25rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid #f1f5f9;">
+                                <i class="fa-solid fa-id-card-clip" style="color: var(--admin-primary);"></i> Personal Information
+                            </h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div class="form-group custom-input-group" style="margin-bottom: 0;">
+                                    <label>Full Name</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-user"></i>
+                                        <input type="text" id="setting-doc-name" class="premium-input" required placeholder="e.g. Dr. Jane Doe">
+                                    </div>
+                                </div>
+                                <div class="form-group custom-input-group" style="margin-bottom: 0;">
+                                    <label>Specialty</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-stethoscope"></i>
+                                        <input type="text" id="setting-doc-specialty" class="premium-input" required placeholder="e.g. Gynecologist">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Contact & Location -->
+                        <div class="settings-section">
+                            <h3 style="font-family: 'Outfit', sans-serif; color: var(--admin-dark); font-size: 1.25rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid #f1f5f9;">
+                                <i class="fa-solid fa-location-dot" style="color: var(--admin-primary);"></i> Location & Contact
+                            </h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div class="form-group custom-input-group" style="margin-bottom: 0;">
+                                    <label>Hospital / Chamber Location</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-hospital"></i>
+                                        <input type="text" id="setting-doc-hospital" class="premium-input" required placeholder="e.g. City Care Hospital, Block C">
+                                    </div>
+                                </div>
+                                <div class="form-group custom-input-group" style="margin-bottom: 0;">
+                                    <label>Contact Number / Helpline</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-phone"></i>
+                                        <input type="text" id="setting-doc-contact" class="premium-input" placeholder="e.g. +1 234 567 890">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Professional Details -->
+                        <div class="settings-section">
+                            <h3 style="font-family: 'Outfit', sans-serif; color: var(--admin-dark); font-size: 1.25rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid #f1f5f9;">
+                                <i class="fa-solid fa-user-doctor" style="color: var(--admin-primary);"></i> Professional Details
+                            </h3>
+                            
+                            <div class="form-group custom-input-group" style="margin-bottom: 0;">
+                                <label style="margin-bottom: 12px;">Weekly Availability Schedule</label>
+                                <div class="schedule-builder" id="schedule-builder">
+                                    <!-- Monday -->
+                                    <div class="schedule-row" data-day="monday">
+                                        <div class="schedule-day-toggle">
+                                            <label class="switch">
+                                                <input type="checkbox" class="day-toggle">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <span class="schedule-day-name">Monday</span>
+                                        </div>
+                                        <div class="schedule-times">
+                                            <div class="time-input-group">
+                                                <input type="time" class="schedule-time-input time-start" value="09:00" disabled>
+                                                <span>to</span>
+                                                <input type="time" class="schedule-time-input time-end" value="17:00" disabled>
+                                            </div>
+                                            <span class="closed-text" style="display: block;">Closed</span>
+                                        </div>
+                                    </div>
+                                    <!-- Tuesday -->
+                                    <div class="schedule-row" data-day="tuesday">
+                                        <div class="schedule-day-toggle">
+                                            <label class="switch">
+                                                <input type="checkbox" class="day-toggle">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <span class="schedule-day-name">Tuesday</span>
+                                        </div>
+                                        <div class="schedule-times">
+                                            <div class="time-input-group">
+                                                <input type="time" class="schedule-time-input time-start" value="09:00" disabled>
+                                                <span>to</span>
+                                                <input type="time" class="schedule-time-input time-end" value="17:00" disabled>
+                                            </div>
+                                            <span class="closed-text" style="display: block;">Closed</span>
+                                        </div>
+                                    </div>
+                                    <!-- Wednesday -->
+                                    <div class="schedule-row" data-day="wednesday">
+                                        <div class="schedule-day-toggle">
+                                            <label class="switch">
+                                                <input type="checkbox" class="day-toggle">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <span class="schedule-day-name">Wednesday</span>
+                                        </div>
+                                        <div class="schedule-times">
+                                            <div class="time-input-group">
+                                                <input type="time" class="schedule-time-input time-start" value="09:00" disabled>
+                                                <span>to</span>
+                                                <input type="time" class="schedule-time-input time-end" value="17:00" disabled>
+                                            </div>
+                                            <span class="closed-text" style="display: block;">Closed</span>
+                                        </div>
+                                    </div>
+                                    <!-- Thursday -->
+                                    <div class="schedule-row" data-day="thursday">
+                                        <div class="schedule-day-toggle">
+                                            <label class="switch">
+                                                <input type="checkbox" class="day-toggle">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <span class="schedule-day-name">Thursday</span>
+                                        </div>
+                                        <div class="schedule-times">
+                                            <div class="time-input-group">
+                                                <input type="time" class="schedule-time-input time-start" value="09:00" disabled>
+                                                <span>to</span>
+                                                <input type="time" class="schedule-time-input time-end" value="17:00" disabled>
+                                            </div>
+                                            <span class="closed-text" style="display: block;">Closed</span>
+                                        </div>
+                                    </div>
+                                    <!-- Friday -->
+                                    <div class="schedule-row" data-day="friday">
+                                        <div class="schedule-day-toggle">
+                                            <label class="switch">
+                                                <input type="checkbox" class="day-toggle">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <span class="schedule-day-name">Friday</span>
+                                        </div>
+                                        <div class="schedule-times">
+                                            <div class="time-input-group">
+                                                <input type="time" class="schedule-time-input time-start" value="09:00" disabled>
+                                                <span>to</span>
+                                                <input type="time" class="schedule-time-input time-end" value="17:00" disabled>
+                                            </div>
+                                            <span class="closed-text" style="display: block;">Closed</span>
+                                        </div>
+                                    </div>
+                                    <!-- Saturday -->
+                                    <div class="schedule-row" data-day="saturday">
+                                        <div class="schedule-day-toggle">
+                                            <label class="switch">
+                                                <input type="checkbox" class="day-toggle">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <span class="schedule-day-name">Saturday</span>
+                                        </div>
+                                        <div class="schedule-times">
+                                            <div class="time-input-group">
+                                                <input type="time" class="schedule-time-input time-start" value="09:00" disabled>
+                                                <span>to</span>
+                                                <input type="time" class="schedule-time-input time-end" value="13:00" disabled>
+                                            </div>
+                                            <span class="closed-text" style="display: block;">Closed</span>
+                                        </div>
+                                    </div>
+                                    <!-- Sunday -->
+                                    <div class="schedule-row" data-day="sunday">
+                                        <div class="schedule-day-toggle">
+                                            <label class="switch">
+                                                <input type="checkbox" class="day-toggle">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <span class="schedule-day-name">Sunday</span>
+                                        </div>
+                                        <div class="schedule-times">
+                                            <div class="time-input-group">
+                                                <input type="time" class="schedule-time-input time-start" value="09:00" disabled>
+                                                <span>to</span>
+                                                <input type="time" class="schedule-time-input time-end" value="13:00" disabled>
+                                            </div>
+                                            <span class="closed-text" style="display: block;">Closed</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group custom-input-group" style="margin-top: 20px; margin-bottom: 0;">
+                                <label>Profile Photo URL</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-image"></i>
+                                    <input type="url" id="setting-doc-image" class="premium-input" placeholder="https://example.com/photo.jpg">
+                                </div>
+                            </div>
+
+                            <div class="form-group custom-input-group" style="margin-top: 20px; margin-bottom: 0;">
+                                <label>Doctor Biography & Summary</label>
+                                <div class="input-wrapper textarea-wrapper">
+                                    <i class="fa-solid fa-align-left" style="margin-top: 15px;"></i>
+                                    <textarea id="setting-doc-bio" class="premium-input" placeholder="Write a short summary about your qualifications, experiences, and medical background..." rows="4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; margin-top: 10px; padding-top: 20px; border-top: 1px solid #f1f5f9;">
+                            <button type="submit" class="premium-btn" id="btn-save-profile">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Profile Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
