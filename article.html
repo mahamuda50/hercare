@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article - Her care</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .article-content {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .article-meta {
+            display: flex;
+            gap: 15px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .article-body {
+            line-height: 1.8;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        .article-body p {
+            margin-bottom: 20px;
+        }
+        #error-container {
+            text-align: center;
+            padding: 100px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-ribbon"></i> Her care
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="articles.html" class="active">Awareness</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="hospitals.html">Hospitals</a></li>
+                <li><a href="tips.html">Health Tips</a></li>
+                <li><a href="success-stories.html">Success Stories</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Blood Donation <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="donors.html">Find Donors</a></li>
+                        <li><a href="donor-registration.html">Register as Donor</a></li>
+                        <li><a href="donation-request.html">Request Blood</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 10px;">
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="page-title-section" id="article-header" style="background-color: var(--bg-light); padding: 120px 0 50px; text-align: center;">
+        <div class="container">
+            <h1 id="article-title" style="color: var(--primary-dark); font-size: 2.5rem; margin-bottom: 15px;">Loading Article...</h1>
+            <div class="article-meta" style="justify-content: center;" id="article-meta-header">
+                <!-- Meta injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Content Section -->
+    <section class="article-section" style="padding-top: 0; padding-bottom: 50px;">
+        <div class="container">
+            
+            <div id="error-container">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
+                <h2>Article Not Found</h2>
+                <p>The article you are looking for does not exist or has been removed.</p>
+                <a href="articles.html" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">Back to Articles</a>
+            </div>
+
+            <div class="article-content" id="article-content-container">
+                <div class="article-body" id="article-body">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Mock -->
+    <footer style="background-color: var(--primary-dark); color: white; padding: 20px 0; text-align: center;">
+        <div class="container">
+            <p>&copy; 2026 Her care. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Supabase Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/article-detail.js"></script>
+</body>
+</html>
